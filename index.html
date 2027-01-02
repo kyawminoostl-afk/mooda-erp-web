@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GARMENT ERP</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="./admin/icon-192.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #0f766e 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: 0.04em; }
+    .sub { font-size: 13px; color: #cbd5e1; margin: 0 0 22px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-admin { background: #14b8a6; color: #042f2e; }
+    .btn-emp { background: #4f46e5; color: #ffffff; }
+    .hint {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./admin/icon-192.png" alt="GARMENT ERP" class="logo" />
+    <h1>GARMENT ERP</h1>
+    <p class="sub">အထည်ချုပ်စက်ရုံ စီမံခန့်ခွဲမှုစနစ်</p>
+    <a class="btn btn-admin" href="./admin/">Admin / Owner App ဖွင့်မည်</a>
+    <a class="btn" style="background:#0ea5e9;color:#ffffff;" href="./staff/">ဝန်ထမ်း (Staff App) ဖွင့်မည်</a>
+    <a class="btn btn-emp" href="./emp/">QR Attendance Scan ဖွင့်မည်</a>
+    <div class="hint">
+      <strong>iPhone (iOS) တွင် App လို တင်သုံးရန်-</strong><br />
+      1. Safari ဖြင့် လိုအပ်သည့် App ကို ဖွင့်ပါ။<br />
+      2. အောက်ခြေ <b>Share (↑)</b> → <b>Add to Home Screen</b> နှိပ်ပါ။
+    </div>
+  </div>
+</body>
+</html>

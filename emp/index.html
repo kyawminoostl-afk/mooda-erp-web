@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ဝန်ထမ်း အလုပ်ဝင်/ထွက် စာရင်း</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ERP Scan" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body[data-mode="day"] { background: #f1f5f9; color: #0f172a; }
+    body[data-mode="night"] { background: #0f172a; color: #f1f5f9; }
+    body[data-mode="night"] .card { background: #1e293b !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    body[data-mode="night"] .sub { background: #162032 !important; border-color: #334155 !important; color: #cbd5e1 !important; }
+    body[data-mode="night"] .muted { color: #b6c2d2 !important; }
+    body[data-mode="night"] input, body[data-mode="night"] select { background: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    body[data-mode="night"] table thead { background: #0f172a !important; color: #e2e8f0 !important; }
+    body[data-mode="night"] table tbody tr { border-color: #334155 !important; }
+    body[data-mode="night"] table tbody tr:hover { background: #263449 !important; }
+    body[data-mode="night"] .kpi-green { background: #122922 !important; border-color: #1c5942 !important; }
+    body[data-mode="night"] .kpi-red { background: #2e1920 !important; border-color: #6b2938 !important; }
+    body[data-mode="night"] .kpi-blue { background: #162638 !important; border-color: #254a6b !important; }
+    body[data-mode="night"] .kpi-green p { color: #6ee7b7 !important; }
+    body[data-mode="night"] .kpi-red p { color: #fda4af !important; }
+    body[data-mode="night"] .kpi-blue p { color: #7dd3fc !important; }
+    body[data-mode="night"] .text-teal-700 { color: #5eead4 !important; }
+    body[data-mode="night"] .text-sky-700 { color: #7dd3fc !important; }
+    body[data-mode="night"] .text-amber-700 { color: #fcd34d !important; }
+    body[data-mode="night"] .text-rose-600 { color: #fda4af !important; }
+
+    /* ======= DASHBOARD V35 GLASSMORPHISM & MOTION ======= */
+    @keyframes v35FadeUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    body[data-mode="day"] {
+      background:
+        radial-gradient(800px 460px at 10% -4%, rgba(20, 184, 166, 0.16), transparent 60%),
+        radial-gradient(640px 400px at 95% 8%, rgba(56, 189, 248, 0.14), transparent 58%),
+        #f4f7fb !important;
+    }
+    .v35-card {
+      animation: v35FadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .v35-card:active { transform: scale(0.98); }
+
+    /* ======= LIVELY MOVING LINES & SPRING MOTION (V35+) ======= */
+    @keyframes v35LineUp {
+      0%   { transform: translateY(115%); opacity: 0; }
+      18%  { opacity: 0.72; }
+      80%  { opacity: 0.55; }
+      100% { transform: translateY(-115%); opacity: 0; }
+    }
+    @keyframes v35LineDown {
+      0%   { transform: translateY(-115%); opacity: 0; }
+      18%  { opacity: 0.65; }
+      80%  { opacity: 0.5; }
+      100% { transform: translateY(115%); opacity: 0; }
+    }
+    @keyframes v35SweepX {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    @keyframes v35SpringIn {
+      0%   { opacity: 0; transform: translateY(22px) scale(0.96); }
+      65%  { opacity: 1; transform: translateY(-3px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes v35FloatY {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4px); }
+    }
+    @keyframes v35WaveBar {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+      50%      { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes v35DashDraw {
+      from { stroke-dashoffset: 600; }
+      to   { stroke-dashoffset: 0; }
+    }
+    #v35FlowLines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .v35-vline {
+      position: absolute;
+      top: 0;
+      width: 2px;
+      height: 180px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, transparent, rgba(20, 184, 166, 0.55), rgba(56, 189, 248, 0.65), transparent);
+      filter: blur(0.3px);
+      will-change: transform, opacity;
+    }
+    .v35-vline.down {
+      background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.45), rgba(20, 184, 166, 0.55), transparent);
+    }
+    body[data-mode="night"] .v35-vline {
+      background: linear-gradient(180deg, transparent, rgba(45, 212, 191, 0.7), rgba(56, 189, 248, 0.75), transparent);
+    }
+    header {
+      position: sticky;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, #2dd4bf, #38bdf8, transparent);
+      animation: v35SweepX 3.2s linear infinite;
+      pointer-events: none;
+    }
+    #adminPane, #empPane, #attPane, main {
+      position: relative;
+      z-index: 1;
+    }
+    #adminContent > *,
+    .v35-stagger > * {
+      animation: v35SpringIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    .v35-float {
+      animation: v35FloatY 3.6s ease-in-out infinite;
+    }
+    .v35-spark-draw {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: v35DashDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .v35-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+    .v35-eq span {
+      display: block;
+      width: 3px;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #5eead4, #0ea5e9);
+      transform-origin: bottom;
+      animation: v35WaveBar 1.2s ease-in-out infinite;
+    }
+    .v35-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .v35-eq span:nth-child(3) { animation-delay: 0.36s; }
+    .v35-eq span:nth-child(4) { animation-delay: 0.54s; }
+    .v35-eq span:nth-child(5) { animation-delay: 0.72s; }
+
+    /* ======= ADMIN DASHBOARD V15 THEME: INDIGO-VIOLET + LAVENDER + LIME ======= */
+    :root {
+      --v15-indigo-dark: #2e2379;
+      --v15-indigo: #4338ca;
+      --v15-violet: #6366f1;
+      --v15-lavender: #ede9fe;
+      --v15-lime: #d9f94b;
+      --v15-canvas: #f5f3ff;
+    }
+    @keyframes v15CardPop {
+      0%   { opacity: 0; transform: translateY(20px) scale(0.95); filter: blur(4px); }
+      60%  { opacity: 1; transform: translateY(-4px) scale(1.012); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes v15HeroSweep {
+      0%   { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    @keyframes v15OrbDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(18px, -22px) scale(1.08); }
+    }
+    @keyframes v15ShimmerBar {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes v15FadeTab {
+      0%   { opacity: 0; transform: translateX(14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    body[data-mode="day"] {
+      background:
+        radial-gradient(640px 420px at 4% 2%, rgba(99, 102, 241, 0.18), transparent 62%),
+        radial-gradient(560px 420px at 96% 12%, rgba(168, 85, 247, 0.14), transparent 60%),
+        radial-gradient(520px 380px at 52% 96%, rgba(198, 242, 58, 0.14), transparent 62%),
+        #f5f3ff !important;
+      background-attachment: fixed;
+      color: #1e1b4b !important;
+    }
+    body[data-mode="night"] {
+      background:
+        radial-gradient(680px 440px at 6% 2%, rgba(99, 102, 241, 0.25), transparent 62%),
+        radial-gradient(560px 420px at 94% 12%, rgba(139, 92, 246, 0.22), transparent 60%),
+        #0f0d24 !important;
+      background-attachment: fixed;
+      color: #f5f3ff !important;
+    }
+    /* Override header to deep Royal Indigo V15 bar */
+    header {
+      background: linear-gradient(135deg, #251b66 0%, #372b8f 55%, #4c36b5 100%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px -14px rgba(37, 27, 102, 0.55) !important;
+    }
+    header::after {
+      background: linear-gradient(90deg, transparent, #d9f94b, #a78bfa, transparent) !important;
+      height: 2.5px !important;
+      animation: v35SweepX 2.8s linear infinite !important;
+    }
+    /* Glowing vertical lines shifted to V15 Indigo/Violet/Lime */
+    .v35-vline {
+      background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.55), rgba(168, 85, 247, 0.6), transparent) !important;
+    }
+    .v35-vline.down {
+      background: linear-gradient(180deg, transparent, rgba(217, 249, 75, 0.65), rgba(99, 102, 241, 0.45), transparent) !important;
+    }
+    .v35-eq span {
+      background: linear-gradient(180deg, #d9f94b, #a78bfa) !important;
+    }
+    /* Active tabs & brand buttons → Royal Indigo V15 */
+    .tab-active,
+    .admin-tab.bg-teal-700,
+    button.bg-teal-700,
+    .bg-teal-700 {
+      background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%) !important;
+      border-color: #4338ca !important;
+    }
+    button.bg-teal-700:hover,
+    .hover\:bg-teal-800:hover {
+      background: linear-gradient(135deg, #2e2379 0%, #4338ca 100%) !important;
+    }
+    .subtab-active {
+      border-bottom: 2.5px solid #4338ca !important;
+      color: #4338ca !important;
+    }
+    body[data-mode="day"] #adminPane,
+    body[data-mode="day"] #empPane > div,
+    body[data-mode="day"] #attPane > div {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: #e6e1fb !important;
+      border-radius: 26px !important;
+      box-shadow: 0 22px 54px -22px rgba(46, 35, 121, 0.20) !important;
+    }
+    body[data-mode="night"] #adminPane,
+    body[data-mode="night"] #empPane > div,
+    body[data-mode="night"] #attPane > div {
+      background: rgba(26, 22, 56, 0.86) !important;
+      border-color: #312c63 !important;
+      border-radius: 26px !important;
+    }
+    body[data-mode="day"] #adminNav {
+      background: rgba(245, 243, 255, 0.88) !important;
+      border-color: #e6e1fb !important;
+    }
+    body[data-mode="night"] #adminNav {
+      background: #171333 !important;
+      border-color: #312c63 !important;
+    }
+    /* Crisp rounded V15 cards with soft indigo shadow */
+    #adminContent > *,
+    .v35-stagger > * {
+      animation: v15CardPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    .v35-stagger > *:nth-child(1) { animation-delay: 0.03s !important; }
+    .v35-stagger > *:nth-child(2) { animation-delay: 0.08s !important; }
+    .v35-stagger > *:nth-child(3) { animation-delay: 0.13s !important; }
+    .v35-stagger > *:nth-child(4) { animation-delay: 0.18s !important; }
+    .v35-stagger > *:nth-child(5) { animation-delay: 0.23s !important; }
+    .v35-stagger > *:nth-child(6) { animation-delay: 0.28s !important; }
+    .v15-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #251b66 0%, #372b8f 52%, #553cc8 100%) !important;
+      border: 1px solid rgba(217, 249, 75, 0.35) !important;
+      box-shadow: 0 20px 44px -18px rgba(46, 35, 121, 0.55) !important;
+    }
+    .v15-hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(217, 249, 75, 0.16), rgba(255, 255, 255, 0.12), transparent);
+      animation: v15HeroSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    /* Shortcut big cards → V15 Royal Indigo & Deep Violet */
+    button[onclick*="ui.adminTab='cutting'"] {
+      background: linear-gradient(135deg, #2e2379 0%, #4f46e5 100%) !important;
+      border-color: rgba(217, 249, 75, 0.45) !important;
+      box-shadow: 0 14px 28px -12px rgba(67, 56, 202, 0.48) !important;
+    }
+    button[onclick*="ui.hrSub='attendance'"] {
+      background: linear-gradient(135deg, #3b1f75 0%, #7c3aed 100%) !important;
+      border-color: rgba(196, 181, 253, 0.5) !important;
+      box-shadow: 0 14px 28px -12px rgba(109, 40, 217, 0.45) !important;
+    }
+    .v35-lift {
+      border-radius: 22px !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+    }
+    .v35-lift:hover {
+      transform: translateY(-3px) scale(1.01) !important;
+      box-shadow: 0 18px 34px -16px rgba(67, 56, 202, 0.34) !important;
+    }
+    .v15-tab-enter {
+      animation: v15FadeTab 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .v15-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      animation: v15OrbDrift 9s ease-in-out infinite;
+    }
+    .v15-lime-pill {
+      background: #d9f94b !important;
+      color: #1e1b4b !important;
+    }
+    body[data-mode="night"] .text-teal-700,
+    body[data-mode="night"] .text-teal-800 { color: #c4b5fd !important; }
+    body[data-mode="night"] .bg-white { background: #1e1940 !important; }
+    body[data-mode="night"] .bg-slate-50 { background: #171333 !important; }
+    body[data-mode="night"] .border-slate-200 { border-color: #312c63 !important; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+  <style id="glassy-v42-theme">
+    /* =====================================================================
+       GLASSY DASHBOARD V42 — Inspired by warm minimalist frosted glass UI
+       Preserves all existing Firebase / ERP / QR functionality untouched.
+       ===================================================================== */
+    :root {
+      --gv-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --gv-mint: #10b981;
+      --gv-mint-soft: rgba(16, 185, 129, 0.18);
+      --gv-teal: #14b8a6;
+      --gv-teal-deep: #0f766e;
+      --gv-radius-win: 26px;
+      --gv-radius-card: 20px;
+      --gv-radius-pill: 9999px;
+    }
+
+    /* Warm sunlit ambient background (Day) & deep smoked espresso (Night) */
+    body[data-mode="day"] {
+      background:
+        radial-gradient(900px 600px at 14% 8%, rgba(255, 248, 235, 0.85), transparent 60%),
+        radial-gradient(800px 620px at 88% 18%, rgba(20, 184, 166, 0.12), transparent 55%),
+        radial-gradient(950px 700px at 50% 95%, rgba(168, 150, 128, 0.42), transparent 65%),
+        linear-gradient(150deg, #ece6dc 0%, #d8cdc0 48%, #b8ab9c 100%) !important;
+      background-attachment: fixed !important;
+      color: #1f1b17 !important;
+    }
+    body[data-mode="night"] {
+      background:
+        radial-gradient(900px 600px at 16% 10%, rgba(16, 185, 129, 0.16), transparent 58%),
+        radial-gradient(820px 600px at 86% 14%, rgba(217, 179, 130, 0.12), transparent 55%),
+        radial-gradient(900px 700px at 50% 95%, rgba(15, 118, 110, 0.16), transparent 65%),
+        linear-gradient(160deg, #1b1714 0%, #26201b 45%, #12100e 100%) !important;
+      background-attachment: fixed !important;
+      color: #f5f2ed !important;
+    }
+
+    /* Floating subtle ambient light orb (GPU composited, very lightweight) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(420px 420px at 78% 28%, rgba(52, 211, 153, 0.10), transparent 70%),
+        radial-gradient(460px 460px at 22% 72%, rgba(245, 224, 195, 0.14), transparent 70%);
+      animation: gvAmbientFloat 18s ease-in-out infinite alternate;
+    }
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Keyframe Motions matching Glassy Dashboard V42 */
+    @keyframes gvAmbientFloat {
+      0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); }
+    }
+    @keyframes gvWindowEnter {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.975); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes gvCardRise {
+      0%   { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes gvTabReveal {
+      0%   { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes gvSoftPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Top App Header — Sleek Smoked Floating Glass Bar */
+    body > header {
+      background: rgba(28, 24, 20, 0.62) !important;
+      backdrop-filter: blur(22px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14) !important;
+    }
+    body[data-mode="day"] > header {
+      background: rgba(44, 38, 32, 0.72) !important;
+    }
+    #topSyncStatus span.rounded-full {
+      animation: gvSoftPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Main Outer Floating Glass Window (#adminPane, #empPane > div) */
+    #adminPane,
+    #empPane > div,
+    #attPane > div {
+      border-radius: var(--gv-radius-win) !important;
+      backdrop-filter: blur(24px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+      animation: gvWindowEnter 0.65s var(--gv-spring) both;
+      transition: box-shadow 0.35s var(--gv-spring), border-color 0.35s var(--gv-spring);
+    }
+    body[data-mode="day"] #adminPane,
+    body[data-mode="day"] #empPane > div,
+    body[data-mode="day"] #attPane > div {
+      background: rgba(255, 252, 247, 0.56) !important;
+      border: 1px solid rgba(255, 255, 255, 0.74) !important;
+      box-shadow:
+        0 24px 60px rgba(45, 34, 22, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    body[data-mode="night"] #adminPane,
+    body[data-mode="night"] #empPane > div,
+    body[data-mode="night"] #attPane > div {
+      background: rgba(34, 29, 25, 0.60) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+
+    /* Glassy Admin Header Band inside the window */
+    #adminPane > div:first-child {
+      background: linear-gradient(125deg, rgba(15, 118, 110, 0.80) 0%, rgba(30, 41, 39, 0.76) 100%) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Floating Glass Pill Navigation (#adminNav) */
+    #adminNav,
+    #empNav {
+      gap: 6px !important;
+      padding: 10px 14px !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+    body[data-mode="day"] #adminNav,
+    body[data-mode="day"] #empNav {
+      background: rgba(255, 255, 255, 0.36) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.58) !important;
+    }
+    body[data-mode="night"] #adminNav,
+    body[data-mode="night"] #empNav {
+      background: rgba(20, 17, 14, 0.36) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Nav Tabs as Glass Pills */
+    .admin-tab {
+      border-radius: var(--gv-radius-pill) !important;
+      padding: 7px 14px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em;
+      transition: all 0.28s var(--gv-spring) !important;
+      border: 1px solid transparent !important;
+    }
+    body[data-mode="day"] .admin-tab:not(.bg-teal-700):not(.tab-active) {
+      color: #3f3830 !important;
+      background: rgba(255, 255, 255, 0.38) !important;
+      border-color: rgba(255, 255, 255, 0.55) !important;
+    }
+    body[data-mode="night"] .admin-tab:not(.bg-teal-700):not(.tab-active) {
+      color: #d6cfc7 !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .admin-tab:hover {
+      transform: translateY(-1.5px);
+    }
+    .admin-tab.bg-teal-700,
+    .admin-tab.tab-active {
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(167, 243, 208, 0.55) !important;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Glassy Inner Cards & KPI Surfaces */
+    #adminContent .rounded-xl,
+    #adminContent .rounded-2xl,
+    #empContent .rounded-xl,
+    #empContent .rounded-2xl,
+    .card {
+      border-radius: var(--gv-radius-card) !important;
+      transition: transform 0.28s var(--gv-spring), box-shadow 0.28s var(--gv-spring), border-color 0.28s var(--gv-spring) !important;
+    }
+    body[data-mode="day"] #adminContent .bg-white,
+    body[data-mode="day"] #empContent .bg-white,
+    body[data-mode="day"] .card {
+      background: rgba(255, 253, 249, 0.68) !important;
+      backdrop-filter: blur(18px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+      border-color: rgba(255, 255, 255, 0.78) !important;
+      box-shadow: 0 10px 28px rgba(45, 34, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    body[data-mode="night"] #adminContent .bg-white,
+    body[data-mode="night"] #empContent .bg-white,
+    body[data-mode="night"] .card {
+      background: rgba(45, 39, 34, 0.56) !important;
+      backdrop-filter: blur(18px) saturate(130%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* whileHover={{ y: -3 }} tactile card lift from Glassy Dashboard V42 */
+    #adminContent .bg-white:hover,
+    #empContent .bg-white:hover,
+    .gv-card-anim:hover {
+      transform: translateY(-3px) !important;
+    }
+    body[data-mode="day"] #adminContent .bg-white:hover {
+      box-shadow: 0 16px 36px rgba(45, 34, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+    body[data-mode="night"] #adminContent .bg-white:hover {
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.28) !important;
+    }
+
+    /* Crisp tabular numbers for KPI amounts */
+    #adminContent, #empContent {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile pill buttons */
+    button, .btn {
+      transition: transform 0.18s var(--gv-spring), filter 0.18s ease, box-shadow 0.22s var(--gv-spring) !important;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.97) !important;
+    }
+
+    /* Tab content crossfade + slide + unblur */
+    .gv-tab-enter {
+      animation: gvTabReveal 0.38s var(--gv-spring) both;
+    }
+    .gv-card-anim {
+      animation: gvCardRise 0.46s var(--gv-spring) both;
+    }
+
+    /* Soft frosted inputs */
+    body[data-mode="day"] input:not([type="checkbox"]):not([type="radio"]),
+    body[data-mode="day"] select,
+    body[data-mode="day"] textarea {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border-color: rgba(120, 108, 94, 0.24) !important;
+      border-radius: 12px !important;
+    }
+    body[data-mode="night"] input:not([type="checkbox"]):not([type="radio"]),
+    body[data-mode="night"] select,
+    body[data-mode="night"] textarea {
+      background: rgba(24, 20, 17, 0.62) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      border-radius: 12px !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      #adminPane,
+      #empPane > div,
+      .gv-tab-enter,
+      .gv-card-anim,
+      #topSyncStatus span.rounded-full {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+</head>
+<body data-mode="day" class="min-h-screen flex flex-col">
+  <div id="v35FlowLines" aria-hidden="true">
+    <div class="v15-orb" style="width:260px;height:260px;top:-40px;left:-50px;background:rgba(99,102,241,0.22);"></div>
+    <div class="v15-orb" style="width:240px;height:240px;top:35%;right:-60px;background:rgba(168,85,247,0.18);animation-delay:-3s;"></div>
+    <div class="v15-orb" style="width:220px;height:220px;bottom:-30px;left:22%;background:rgba(217,249,75,0.18);animation-delay:-5s;"></div>
+    <div class="v35-vline" style="left:10%; height:200px; animation:v35LineUp 6.2s linear infinite;"></div>
+    <div class="v35-vline down" style="left:32%; height:170px; animation:v35LineDown 7.6s linear -1.8s infinite;"></div>
+    <div class="v35-vline" style="left:66%; height:220px; animation:v35LineUp 7.1s linear -3.0s infinite;"></div>
+    <div class="v35-vline down" style="left:88%; height:180px; animation:v35LineDown 6.6s linear -0.9s infinite;"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-teal-600 flex items-center justify-center font-bold text-sm shrink-0">⏱</div>
+        <div class="min-w-0">
+          <h1 id="empBrandTitle" class="text-sm font-bold leading-tight truncate">ဝန်ထမ်း ဝင်/ထွက် စာရင်း</h1>
+          <p id="syncBadge" class="text-[10px] text-amber-300 leading-tight">● Connecting...</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="dayNightBtn" type="button" onclick="toggleDayNight()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold flex items-center gap-1">
+          <span id="dayNightIcon">🌙</span><span id="dayNightText">Night</span>
+        </button>
+        <button id="pwBtn" type="button" onclick="openChangePwModal()" class="hidden p-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs" title="Password ပြောင်းရန်">🔑</button>
+        <button id="qrTopBtn" type="button" onclick="openQrScanModal()" class="px-2.5 py-1.5 rounded-lg bg-lime-300 hover:bg-lime-200 text-indigo-950 text-[11px] font-bold shrink-0">📷 QR</button>
+        <button id="lockBtn" type="button" onclick="lockApp()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold">ထွက်</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-3xl w-full mx-auto p-3 sm:p-4">
+    <!-- Login Screen (Re-required every entry) -->
+    <section id="loginView" class="flex items-center justify-center min-h-[70vh]">
+      <div class="flex justify-center mb-2"><button id="empFactoryBadge" type="button" onclick="changeEmpFactoryCode()" class="px-3 py-1 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-[11px] font-bold font-mono border border-indigo-200">🏢 Factory Code ထည့်ပါ</button></div>
+      <form onsubmit="submitLogin(event)" class="card w-full max-w-xs bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-3.5 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-700 text-white flex items-center justify-center text-2xl shadow">🔐</div>
+        <div>
+          <h2 class="text-base font-bold">ဝင်/ထွက် စာရင်း Lock</h2>
+          <p class="muted text-xs text-slate-500 mt-0.5">အက်ပ်ဖွင့်တိုင်း Password ပြန်ရိုက်ဝင်ရပါမည်</p>
+        </div>
+        <div class="text-left">
+          <label class="block text-[11px] font-semibold muted text-slate-600 mb-1">Password</label>
+          <input id="loginPwInput" type="password" inputmode="text" placeholder="ဝင်/ထွက် Password ရိုက်ထည့်ပါ" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <p id="loginErr" class="hidden text-xs text-rose-600 font-semibold"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-xs">ဝင်မည်</button>
+      </form>
+    </section>
+
+    <!-- Unlocked Attendance App -->
+    <section id="appView" class="hidden space-y-3.5"></section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="card bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden border border-slate-200">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-sm font-bold"></h3>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <div id="modalBody" class="p-4"></div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAqLqBXicQCTGXDR17GM4CasUr_T1MEpI",
+      authDomain: "mooda-748d5.firebaseapp.com",
+      projectId: "mooda-748d5",
+      storageBucket: "mooda-748d5.firebasestorage.app",
+      messagingSenderId: "478742205072",
+      appId: "1:478742205072:web:a3eaec01a969f7de3dfe15",
+      measurementId: "G-5Q15911SDK"
+    };
+
+    let db = null;
+    let docRef = null;
+    let unlocked = false;
+    let state = { employees: [], attendance: [], orders: [], readyGarments: [], adminPasswordHash: '', attPasswordHash: '' };
+    let viewDate = todayISO();
+    let viewScope = 'day';
+    let selectedEmpId = '';
+    let attAppTab = 'attendance';
+    let rgOpenGroups = {};
+    function isGroupOpen(k, defVal) { return typeof rgOpenGroups[k] === 'boolean' ? rgOpenGroups[k] : !!defVal; }
+    function toggleGroup(k, defVal) { rgOpenGroups[k] = !isGroupOpen(k, defVal); renderApp(); }
+    function ensureReadyGarments() { if (!Array.isArray(state.readyGarments)) state.readyGarments = []; }
+    async function pushReadyGarments() { if (!docRef) return; try { await docRef.set({ readyGarments: state.readyGarments }, { merge: true }); setSyncBadge('● Saved (Live)', 'text-emerald-300'); } catch (e) { setSyncBadge('● Save Failed', 'text-rose-300'); alert('Firebase သိမ်းဆည်းမှု မအောင်မြင်ပါ။'); } }
+    async function submitReadyGarment(e) { e.preventDefault(); ensureReadyGarments(); const fd = new FormData(e.target); const empId = String(fd.get('employeeId')||''); const emp = state.employees.find(x => x.id === empId); const orderName = String(fd.get('orderName')||'').trim(); if (!empId || !orderName) return; state.readyGarments.unshift({ id: uid('RG'), date: todayISO(), month: todayISO().slice(0,7), employeeId: empId, employeeName: emp ? emp.name : empId, orderName, color: String(fd.get('color')||'').trim()||'-', size: String(fd.get('size')||'').trim()||'-', topQty: Number(fd.get('topQty')||0), bottomQty: Number(fd.get('bottomQty')||0) }); e.target.reset(); renderApp(); await pushReadyGarments(); }
+    async function deleteReadyGarment(id) { if (!confirm('ဖျက်မှာ သေချာပါသလား?')) return; ensureReadyGarments(); state.readyGarments = state.readyGarments.filter(r => r.id !== id); renderApp(); await pushReadyGarments(); }
+
+    function buildReadyGroupedHtml(rgList, allowDelete, keyPrefix) {
+      if (!rgList.length) {
+        return '<div class="p-5 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">အဆင်သင့် အထည် မှတ်တမ်း မရှိသေးပါ</div>';
+      }
+      const byOrder = {};
+      rgList.forEach(r => {
+        const ok = (r.orderName || 'အခြား').trim();
+        if (!byOrder[ok]) byOrder[ok] = [];
+        byOrder[ok].push(r);
+      });
+      return `<div class="space-y-2.5">${Object.entries(byOrder).map(([orderName, ordItems], oi) => {
+        const oTop = ordItems.reduce((s, x) => s + Number(x.topQty || 0), 0);
+        const oBot = ordItems.reduce((s, x) => s + Number(x.bottomQty || 0), 0);
+        const oKey = keyPrefix + '_ord_' + oi;
+        const oOpen = isGroupOpen(oKey, oi === 0);
+        const byEmp = {};
+        ordItems.forEach(r => {
+          const ek = (r.employeeName || r.employeeId || 'အခြား').trim();
+          if (!byEmp[ek]) byEmp[ek] = [];
+          byEmp[ek].push(r);
+        });
+        return `
+        <div class="card border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs">
+          <button type="button" onclick="toggleGroup('${oKey}', ${oi === 0})" class="sub w-full px-3.5 py-2.5 bg-teal-50 hover:bg-teal-100/70 flex items-center justify-between gap-2 text-left transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-teal-700 text-xs">${oOpen ? '▾' : '▸'}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-teal-900 truncate">📦 ${esc(orderName)}</div>
+                <div class="text-[10px] text-teal-700">${Object.keys(byEmp).length} ဦး · ${ordItems.length} ကြောင်း</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0 text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded-full bg-white text-teal-800 border border-teal-200">အင်္ကျီ ${oTop}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-sky-800 border border-sky-200">ဘောင်း/စကတ် ${oBot}</span>
+            </div>
+          </button>
+          ${oOpen ? `<div class="p-2.5 space-y-2 border-t border-slate-100">
+            ${Object.entries(byEmp).map(([empName, eItems], ei) => {
+              const eTop = eItems.reduce((s, x) => s + Number(x.topQty || 0), 0);
+              const eBot = eItems.reduce((s, x) => s + Number(x.bottomQty || 0), 0);
+              const eKey = oKey + '_emp_' + ei;
+              const eOpen = isGroupOpen(eKey, true);
+              return `
+              <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50/50">
+                <button type="button" onclick="toggleGroup('${eKey}', true)" class="w-full px-3 py-2 bg-slate-100/80 hover:bg-slate-200/60 flex items-center justify-between gap-2 text-left text-xs">
+                  <span class="font-bold text-slate-800 flex items-center gap-1.5"><span>${eOpen ? '▾' : '▸'}</span> 👤 ${esc(empName)}</span>
+                  <span class="text-[10px] font-semibold text-slate-600">အင်္ကျီ ${eTop} · ဘောင်း/စကတ် ${eBot}</span>
+                </button>
+                ${eOpen ? `<div class="overflow-x-auto border-t border-slate-200/70 bg-white">
+                  <table class="w-full text-[11px] text-left">
+                    <thead class="bg-slate-50 text-slate-500">
+                      <tr>
+                        <th class="px-2.5 py-1.5">ရက်စွဲ</th>
+                        <th class="px-2.5 py-1.5">အရောင်</th>
+                        <th class="px-2.5 py-1.5">Size</th>
+                        <th class="px-2.5 py-1.5 text-right">အင်္ကျီ</th>
+                        <th class="px-2.5 py-1.5 text-right">ဘောင်း/စကတ်</th>
+                        ${allowDelete ? '<th class="px-2.5 py-1.5 text-right">ဖျက်</th>' : ''}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      ${eItems.map(r => `<tr>
+                        <td class="px-2.5 py-1.5 whitespace-nowrap text-slate-500">${esc(r.date || '-')}</td>
+                        <td class="px-2.5 py-1.5 whitespace-nowrap">${esc(r.color || '-')}</td>
+                        <td class="px-2.5 py-1.5 whitespace-nowrap font-semibold">${esc(r.size || '-')}</td>
+                        <td class="px-2.5 py-1.5 text-right font-bold text-teal-700">${Number(r.topQty||0)}</td>
+                        <td class="px-2.5 py-1.5 text-right font-bold text-sky-700">${Number(r.bottomQty||0)}</td>
+                        ${allowDelete ? `<td class="px-2.5 py-1.5 text-right"><button type="button" onclick="deleteReadyGarment('${r.id}')" class="text-rose-600 font-semibold hover:underline">ဖျက်</button></td>` : ''}
+                      </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function nowHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    
+    // === v13: SHA-256 Password Hashing (no plain-text defaults in HTML/JS) ===
+    const _ADM_DEF_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+    const _ATT_DEF_HASH = 'd623aa800b8402b59bf1b23aaf3e80201cfdb4312f3924deccb1a8eb2db51ab1';
+
+    async function sha256Hex(message) {
+      const str = String(message ?? '');
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        try {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) {}
+      }
+      // Pure-JS SHA-256 fallback for offline/non-secure WebView contexts
+      function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+      let i, j, result = '';
+      const words = [];
+      const ascii = unescape(encodeURIComponent(str));
+      const asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = [], k = [], primeCounter = 0;
+      const isComposite = {};
+      for (let c = 2; primeCounter < 64; c++) {
+        if (!isComposite[c]) {
+          for (i = 0; i < 313; i += c) isComposite[i] = c;
+          hash[primeCounter] = (mathPow(c, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+        }
+      }
+      let msg = ascii + '\x80';
+      while (msg[lengthProperty] % 64 - 56) msg += '\x00';
+      for (i = 0; i < msg[lengthProperty]; i++) {
+        j = msg.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function verifyAdminPassword(entered) {
+      const val = String(entered ?? '');
+      if (state.adminPasswordHash && String(state.adminPasswordHash).trim()) {
+        return (await sha256Hex(val)) === String(state.adminPasswordHash).trim();
+      }
+      if (state.adminPassword && String(state.adminPassword).trim()) {
+        return val === String(state.adminPassword).trim();
+      }
+      return (await sha256Hex(val)) === _ADM_DEF_HASH;
+    }
+
+    async function verifyAttPassword(entered) {
+      const val = String(entered ?? '').trim();
+      if (state.attPasswordHash && String(state.attPasswordHash).trim()) {
+        return (await sha256Hex(val)) === String(state.attPasswordHash).trim();
+      }
+      if (state.attPassword && String(state.attPassword).trim()) {
+        return val === String(state.attPassword).trim();
+      }
+      return (await sha256Hex(val)) === _ATT_DEF_HASH;
+    }
+
+    function getExpectedPassword() {
+      return (state.attPasswordHash && String(state.attPasswordHash).trim()) || _ATT_DEF_HASH;
+    }
+
+    function setSyncBadge(text, cls) {
+      const el = document.getElementById('syncBadge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'text-[10px] leading-tight ' + cls;
+    }
+
+    // Day / Night Mode
+    function setColorMode(mode) {
+      const m = mode === 'night' ? 'night' : 'day';
+      document.body.setAttribute('data-mode', m);
+      try { localStorage.setItem('mooda_color_mode', m); } catch (e) {}
+      document.getElementById('dayNightIcon').textContent = m === 'night' ? '☀️' : '🌙';
+      document.getElementById('dayNightText').textContent = m === 'night' ? 'Day' : 'Night';
+    }
+    function toggleDayNight() {
+      setColorMode(document.body.getAttribute('data-mode') === 'night' ? 'day' : 'night');
+    }
+    try { setColorMode(localStorage.getItem('mooda_color_mode') || 'day'); } catch (e) {}
+
+    // Pure-JS synchronous SHA-256 for secret Owner Master Code check (no plaintext code stored)
+    function sha256Sync(ascii) {
+      function rrot(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const mp = Math.pow, mw = mp(2, 32), l = ascii.length;
+      let res = '', words = [], ab = l * 8;
+      let h = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
+      let pc = k.length, comp = {};
+      for (let c = 2; pc < 64; c++) {
+        if (!comp[c]) {
+          for (let i = 0; i < 313; i += c) comp[i] = c;
+          h[pc] = (mp(c, 0.5) * mw) | 0;
+          k[pc++] = (mp(c, 1 / 3) * mw) | 0;
+        }
+      }
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (ab / mw) | 0;
+      words[words.length] = ab;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), oldH = h.slice(0);
+        h = h.slice(0, 8);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const t1 = h[7] + (rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25)) + ((e & h[5]) ^ (~e & h[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rrot(w15, 7) ^ rrot(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rrot(w2, 17) ^ rrot(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h = [(t1 + t2) | 0].concat(h);
+          h[4] = (h[4] + t1) | 0;
+        }
+        for (let i = 0; i < 8; i++) h[i] = (h[i] + oldH[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          res += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return res;
+    }
+    const OWNER_MASTER_CODE_HASH = '4c3f8db42162dec991cf57944133f9d1f427a91765e8c5a0bcd9460339385fe3';
+    function isOwnerMasterCode(code) {
+      const c = normalizeFactoryCode(code);
+      return !!c && sha256Sync(c) === OWNER_MASTER_CODE_HASH;
+    }
+    function normalizeFactoryCode(raw) {
+      return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    }
+    function getActiveFactoryCode() {
+      try { return normalizeFactoryCode(localStorage.getItem('mooda_factory_code') || ''); } catch (e) { return ''; }
+    }
+    let ACTIVE_FACTORY_CODE = getActiveFactoryCode();
+    function getFactoryDocRef(database, code) {
+      const c = normalizeFactoryCode(code);
+      if (!c) return null;
+      return isOwnerMasterCode(c) ? database.collection('mooda_erp').doc('state') : database.collection('factories').doc(c);
+    }
+    function applyEmpBrand() {
+      const titleEl = document.getElementById('empBrandTitle');
+      const badgeEl = document.getElementById('empFactoryBadge');
+      const gName = String((typeof state !== 'undefined' && state && state.garmentName) || '').trim();
+      if (!ACTIVE_FACTORY_CODE) {
+        if (titleEl) titleEl.textContent = 'ဝန်ထမ်း ဝင်/ထွက် စာရင်း';
+        if (badgeEl) badgeEl.textContent = '🏢 Factory Code ထည့်ပါ';
+        document.title = 'ဝန်ထမ်း အလုပ်ဝင်/ထွက် စာရင်း';
+        return;
+      }
+      if (gName) {
+        if (titleEl) titleEl.textContent = gName;
+        if (badgeEl) badgeEl.textContent = '🏢 ' + gName;
+        document.title = gName + ' — ဝင်/ထွက် စာရင်း';
+      } else {
+        if (titleEl) titleEl.textContent = 'ဝန်ထမ်း ဝင်/ထွက် စာရင်း';
+        if (badgeEl) badgeEl.textContent = '🏢 ချိတ်ဆက်ပြီး';
+      }
+    }
+    try { applyEmpBrand(); } catch (e) {}
+    async function changeEmpFactoryCode() {
+      const ans = prompt('Factory Code ထည့်ပါ (Owner ဆီမှ ကုတ်တောင်းပါ):', '');
+      if (ans === null) return;
+      const next = normalizeFactoryCode(ans);
+      if (!next) { alert('Factory Code ထည့်ပေးပါ။'); return; }
+      if (!isOwnerMasterCode(next) && db) {
+        try {
+          const snap = await db.collection('factories').doc(next).get();
+          if (!snap.exists) { alert('❌ "' + next + '" Factory Code ကို ခွင့်ပြုမထားပါ!'); return; }
+          if ((snap.data() || {}).licenseActive === false) { alert('⛔ "' + next + '" အကောင့်ကို ယာယီပိတ်ထားပါသည်။'); return; }
+        } catch (e) { alert('Code စစ်ဆေး၍ မရပါ။'); return; }
+      }
+      ACTIVE_FACTORY_CODE = next;
+      try { localStorage.setItem('mooda_factory_code', next); } catch (e) {}
+      const b = document.getElementById('empFactoryBadge');
+      if (b) b.textContent = '🏢 ချိတ်ဆက်ပြီး';
+      if (db && typeof startEmpListener === 'function') {
+        if (window._empUnsubSnap) { try { window._empUnsubSnap(); } catch (e) {} }
+        docRef = getFactoryDocRef(db, next);
+        startEmpListener();
+      }
+      alert('Factory Code ချိတ်ဆက်ပြီးပါပြီ');
+    }
+
+    // Firebase real-time sync
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      docRef = getFactoryDocRef(db, ACTIVE_FACTORY_CODE);
+      window.startEmpListener = () => { if (!docRef) { setSyncBadge('● Factory Code ထည့်ပါ', 'text-amber-300'); return; } if (window._empUnsubSnap) { try { window._empUnsubSnap(); } catch (e) {} } window._empUnsubSnap = docRef.onSnapshot(snap => {
+        if (snap.exists) {
+          const data = snap.data() || {};
+          state = Object.assign({ employees: [], attendance: [], orders: [], readyGarments: [], adminPasswordHash: '', attPasswordHash: '', attNoPassword: false }, data);
+          if (state.attNoPassword === true && !unlocked) { unlocked = true; updateAuthUI(); }
+          if (typeof applyEmpBrand === 'function') applyEmpBrand();
+          setSyncBadge('● Live Synced', 'text-emerald-300');
+          if (unlocked) renderApp();
+        } else {
+          setSyncBadge('● No Data Yet', 'text-amber-300');
+        }
+      }, err => {
+        setSyncBadge('● Offline / Sync Error', 'text-rose-300');
+      }); };
+      if (typeof firebase.auth === 'function') {
+        firebase.auth().signInAnonymously().then(() => {
+          startEmpListener();
+        }).catch(err => {
+          console.warn('Anonymous auth skipped/fallback:', err && err.code);
+          startEmpListener();
+        });
+      } else {
+        startEmpListener();
+      }
+    } catch (e) {
+      setSyncBadge('● Firebase Error', 'text-rose-300');
+    }
+
+    async function pushAttendance(extraFields) {
+      if (!docRef) return;
+      const payload = Object.assign({ attendance: state.attendance }, extraFields || {});
+      try {
+        await docRef.set(payload, { merge: true });
+        setSyncBadge('● Saved (Live)', 'text-emerald-300');
+      } catch (e) {
+        setSyncBadge('● Save Failed', 'text-rose-300');
+        alert('Firebase သိမ်းဆည်းမှု မအောင်မြင်ပါ။ အင်တာနက် စစ်ဆေးပေးပါ။');
+      }
+    }
+
+    // Lock / Unlock (Re-enter password every time)
+    async function submitLogin(e) {
+      e.preventDefault();
+      const inp = document.getElementById('loginPwInput');
+      const err = document.getElementById('loginErr');
+      const val = (inp.value || '').trim();
+      if (await verifyAttPassword(val)) {
+        unlocked = true;
+        err.classList.add('hidden');
+        inp.value = '';
+        updateAuthUI();
+        renderApp();
+      } else {
+        err.textContent = 'Password မှားနေပါသည်။ ပြန်ရိုက်ကြည့်ပါ။';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockApp() {
+      unlocked = false;
+      closeModal();
+      const inp = document.getElementById('loginPwInput');
+      if (inp) inp.value = '';
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      document.getElementById('loginView').classList.toggle('hidden', unlocked);
+      document.getElementById('appView').classList.toggle('hidden', !unlocked);
+      document.getElementById('lockBtn').classList.toggle('hidden', !unlocked);
+      document.getElementById('pwBtn').classList.toggle('hidden', !unlocked);
+    }
+
+    // Auto-lock EVERY time user exits or backgrounds the app
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && unlocked) lockApp();
+    });
+    window.addEventListener('pagehide', () => {
+      if (unlocked) lockApp();
+    });
+
+    // Modal helpers
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+    function closeModal() {
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+    }
+
+    async function toggleAttNoPassword() {
+      state.attNoPassword = !state.attNoPassword;
+      if (state.attNoPassword) {
+        unlocked = true;
+        updateAuthUI();
+        renderApp();
+      }
+      await pushAttendance({ attNoPassword: state.attNoPassword });
+      openChangePwModal();
+    }
+    function openChangePwModal() {
+      openModal('ဝင်/ထွက် APK Password ပြောင်းရန်', `
+        <div class="mb-3">
+          <button type="button" onclick="toggleAttNoPassword()" class="w-full py-2.5 px-3 rounded-xl ${state.attNoPassword ? 'bg-emerald-600' : 'bg-slate-600'} text-white text-xs font-bold flex items-center justify-between">
+            <span>${state.attNoPassword ? '🔓 Non-Password (Password မလို) — ဖွင့်ထား' : '🔒 Non-Password (Password မလို) — ပိတ်ထား'}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">${state.attNoPassword ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
+        <form id="pwForm" class="space-y-3 text-xs">
+          <p class="text-[11px] muted text-slate-500">Admin Password နဲ့ သီးခြားခွဲထားပါသည်။</p>
+          <div><label class="block muted text-slate-600 mb-1">Password အဟောင်း</label><input name="oldPw" type="password" required placeholder="Password အဟောင်းရိုက်ပါ" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+          <div><label class="block muted text-slate-600 mb-1">Password အသစ်</label><input name="newPw" type="password" required placeholder="အနည်းဆုံး ၄ လုံး" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+          <div><label class="block muted text-slate-600 mb-1">Password အသစ် ပြန်ရိုက်ပါ</label><input name="confirmPw" type="password" required placeholder="အတည်ပြုပါ" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-lg border border-slate-300 muted">မလုပ်တော့ပါ</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 text-white font-semibold">သိမ်းမည်</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('pwForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (!(await verifyAttPassword((fd.get('oldPw') || '').trim()))) {
+          alert('Password အဟောင်း မှားနေပါသည်။');
+          return;
+        }
+        const np = (fd.get('newPw') || '').trim();
+        const cp = (fd.get('confirmPw') || '').trim();
+        if (np.length < 4) { alert('Password အနည်းဆုံး ၄ လုံး ထည့်ပေးပါ။'); return; }
+        if (await verifyAdminPassword(np)) {
+          alert('Admin Password နဲ့ မတူအောင် ရွေးပေးပါ။');
+          return;
+        }
+        if (np !== cp) { alert('Password အသစ် ၂ ခု မတူပါ။'); return; }
+        const npHash = await sha256Hex(np);
+        state.attPasswordHash = npHash;
+        delete state.attPassword;
+        closeModal();
+        await pushAttendance({ attPasswordHash: npHash, attPassword: '' });
+        alert('Password အသစ် ပြောင်းလဲပြီးပါပြီ။');
+      };
+    }
+    function viewByEmp(empId) {
+      viewScope = 'emp';
+      selectedEmpId = empId;
+      renderApp();
+    }
+
+    // Attendance actions (synced in real time with Admin APK)
+    async function quickCheckIn(empId) {
+      const t = nowHHMM();
+      const mo = viewDate.slice(0, 7);
+      let row = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+      if (row) { row.inTime = t; row.status = 'Present'; }
+      else { state.attendance.unshift({ id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: t, outTime: '-', otHours: 0, otPay: 0, status: 'Present' }); }
+      renderApp();
+      await pushAttendance();
+    }
+    async function quickCheckOut(empId) {
+      const t = nowHHMM();
+      const mo = viewDate.slice(0, 7);
+      let row = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+      if (row) { row.outTime = t; if (!row.inTime || row.inTime === '-') row.inTime = t; row.status = 'Present'; }
+      else { state.attendance.unshift({ id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: '-', outTime: t, otHours: 0, otPay: 0, status: 'Present' }); }
+      renderApp();
+      await pushAttendance();
+    }
+    function fmtOt(hrs) {
+      const totalMin = Math.max(0, Math.round(Number(hrs || 0) * 60));
+      if (totalMin === 0) return '0 hr';
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m`;
+      if (h > 0) return `${h}h`;
+      return `${m}m`;
+    }
+    function otHoursToHM(hrs) {
+      const totalMin = Math.max(0, Math.round(Number(hrs || 0) * 60));
+      return { h: Math.floor(totalMin / 60), m: totalMin % 60 };
+    }
+    async function quickOt(empId, deltaHrs) {
+      const mo = viewDate.slice(0, 7);
+      let row = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+      if (!row) {
+        row = { id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: '-', outTime: '-', otHours: 0, otPay: 0, status: 'Present' };
+        state.attendance.unshift(row);
+      }
+      const nextMin = Math.max(0, Math.round((Number(row.otHours || 0) + Number(deltaHrs || 0)) * 60));
+      row.otHours = Math.round((nextMin / 60) * 100) / 100;
+      row.otPay = Math.round((nextMin / 60) * 2500);
+      renderApp();
+      await pushAttendance();
+    }
+    function openQuickOtModal(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      const row = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+      const cur = otHoursToHM(row ? row.otHours : 0);
+      openModal(`OT ထည့်ရန် (${emp ? emp.name : empId})`, `
+        <form id="qOtForm" class="space-y-3 text-xs">
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="addOtMins(15)" class="py-2 rounded-lg bg-amber-100 text-amber-800 font-bold border border-amber-300">+15m</button>
+            <button type="button" onclick="addOtMins(30)" class="py-2 rounded-lg bg-amber-100 text-amber-800 font-bold border border-amber-300">+30m</button>
+            <button type="button" onclick="addOtMins(60)" class="py-2 rounded-lg bg-amber-600 text-white font-bold">+1h</button>
+            <button type="button" onclick="addOtMins(120)" class="py-2 rounded-lg bg-amber-700 text-white font-bold">+2h</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">OT နာရီ (hr)</label><input id="qOtH" name="otH" type="number" min="0" step="1" value="${cur.h}" oninput="syncQOtPay()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+            <div><label class="block muted text-slate-600 mb-1">OT မိနစ် (min)</label><input id="qOtM" name="otM" type="number" min="0" max="59" step="1" value="${cur.m}" oninput="syncQOtPay()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+          </div>
+          <div>
+            <label class="block muted text-slate-600 mb-1">OT ကြေး (Ks) — တစ်နာရီ 2,500 Ks နှုန်း</label>
+            <input id="qOtPay" name="otPay" type="number" min="0" step="100" value="${Math.round(((cur.h*60+cur.m)/60)*2500)}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="document.getElementById('qOtH').value=0;document.getElementById('qOtM').value=0;syncQOtPay();" class="px-3 py-2 rounded-lg border border-rose-300 text-rose-600 font-semibold">Reset (0)</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-lg border border-slate-300 muted">ပိတ်မည်</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-amber-600 text-white font-semibold">သိမ်းမည်</button>
+            </div>
+          </div>
+        </form>
+      `);
+      window.syncQOtPay = () => {
+        const h = Math.max(0, Number(document.getElementById('qOtH').value || 0));
+        const m = Math.max(0, Number(document.getElementById('qOtM').value || 0));
+        const totalMin = Math.round(h * 60 + m);
+        document.getElementById('qOtPay').value = Math.round((totalMin / 60) * 2500);
+      };
+      window.addOtMins = (mins) => {
+        const hEl = document.getElementById('qOtH');
+        const mEl = document.getElementById('qOtM');
+        const total = Math.max(0, Math.round(Number(hEl.value || 0) * 60 + Number(mEl.value || 0) + mins));
+        hEl.value = Math.floor(total / 60);
+        mEl.value = total % 60;
+        window.syncQOtPay();
+      };
+      document.getElementById('qOtForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const h = Math.max(0, Number(document.getElementById('qOtH').value || 0));
+        const m = Math.max(0, Number(document.getElementById('qOtM').value || 0));
+        const pay = Math.max(0, Number(document.getElementById('qOtPay').value || 0));
+        const totalMin = Math.round(h * 60 + m);
+        const mo = viewDate.slice(0, 7);
+        let r = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+        if (!r) {
+          r = { id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: '-', outTime: '-', otHours: 0, otPay: 0, status: 'Present' };
+          state.attendance.unshift(r);
+        }
+        r.otHours = Math.round((totalMin / 60) * 100) / 100;
+        r.otPay = pay;
+        closeModal();
+        renderApp();
+        await pushAttendance();
+      };
+    }
+    async function quickLeave(empId, statusType = 'Leave') {
+      const mo = viewDate.slice(0, 7);
+      let row = state.attendance.find(a => a.employeeId === empId && a.date === viewDate);
+      if (statusType === 'Half Day') {
+        if (row) {
+          row.status = 'Half Day';
+        } else {
+          state.attendance.unshift({ id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: '-', outTime: '-', otHours: 0, otPay: 0, status: 'Half Day', note: 'နေ့တပိုင်းခွင့်' });
+        }
+      } else {
+        const noteTxt = statusType === 'Absent' ? 'ပျက်ကွက်' : 'တနေ့ခွင့်';
+        if (row) { row.status = statusType; row.inTime = '-'; row.outTime = '-'; row.otHours = 0; row.otPay = 0; row.note = noteTxt; }
+        else { state.attendance.unshift({ id: uid('A'), date: viewDate, month: mo, employeeId: empId, inTime: '-', outTime: '-', otHours: 0, otPay: 0, status: statusType, note: noteTxt }); }
+      }
+      closeModal();
+      renderApp();
+      await pushAttendance();
+    }
+    function openQuickLeaveModal(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      openModal(`ခွင့် / ပျက်ကွက် သတ်မှတ်ရန် (${emp ? emp.name : empId})`, `
+        <div class="space-y-2.5 text-xs">
+          <p class="text-[11px] muted text-slate-600">ရက်စွဲ: <b>${esc(viewDate)}</b> — နေ့တပိုင်းလား တနေ့လား ရွေးချယ်ပါ:</p>
+          <button type="button" onclick="quickLeave('${empId}','Half Day')" class="w-full py-3 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center justify-between">
+            <span>🌓 နေ့တပိုင်းခွင့် (Half Day)</span>
+            <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">0.5 ရက် · -10,000</span>
+          </button>
+          <button type="button" onclick="quickLeave('${empId}','Leave')" class="w-full py-3 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold flex items-center justify-between">
+            <span>🌕 တနေ့ခွင့် (Leave)</span>
+            <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">1 ရက် · -20,000</span>
+          </button>
+          <button type="button" onclick="quickLeave('${empId}','Absent')" class="w-full py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-semibold flex items-center justify-between">
+            <span>⛔ ပျက်ကွက် (Absent)</span>
+            <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">1 ရက် · -20,000</span>
+          </button>
+          <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-300 muted font-semibold">မလုပ်တော့ပါ</button>
+        </div>
+      `);
+    }
+    async function deleteAtt(attId) {
+      if (!confirm('ဒီမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?')) return;
+      state.attendance = state.attendance.filter(a => a.id !== attId);
+      renderApp();
+      await pushAttendance();
+    }
+    function openEditAtt(attId) {
+      const row = state.attendance.find(a => a.id === attId);
+      if (!row) return;
+      const emp = state.employees.find(e => e.id === row.employeeId);
+      openModal(`ပြင်ဆင်ရန် (${emp ? emp.name : row.employeeId})`, `
+        <form id="editAttForm" class="space-y-2.5 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">ရက်စွဲ</label><input name="date" type="date" value="${esc(row.date)}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+            <div><label class="block muted text-slate-600 mb-1">အခြေအနေ</label>
+              <select name="status" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                <option value="Present" ${row.status==='Present'?'selected':''}>Present</option>
+                <option value="Half Day" ${row.status==='Half Day'?'selected':''}>Half Day (နေ့တပိုင်း)</option>
+                <option value="Leave" ${row.status==='Leave'?'selected':''}>Leave (တနေ့ခွင့်)</option>
+                <option value="Absent" ${row.status==='Absent'?'selected':''}>Absent</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">အဝင်ချိန်</label><input name="inTime" value="${esc(row.inTime || '-')}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+            <div><label class="block muted text-slate-600 mb-1">အထွက်ချိန်</label><input name="outTime" value="${esc(row.outTime || '-')}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">OT နာရီ / မိနစ်</label><div class="grid grid-cols-2 gap-1"><input name="otH" type="number" min="0" step="1" value="${otHoursToHM(row.otHours||0).h}" placeholder="hr" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/><input name="otM" type="number" min="0" max="59" step="1" value="${otHoursToHM(row.otHours||0).m}" placeholder="min" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div></div>
+            <div><label class="block muted text-slate-600 mb-1">OT ကြေး (Ks)</label><input name="otPay" type="number" step="100" min="0" value="${Number(row.otPay||0)}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-lg border border-slate-300 muted">မလုပ်တော့ပါ</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 text-white font-semibold">သိမ်းမည်</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editAttForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        row.date = fd.get('date') || row.date;
+        row.month = row.date.slice(0, 7);
+        row.status = fd.get('status') || 'Present';
+        row.inTime = (fd.get('inTime') || '-').trim() || '-';
+        row.outTime = (fd.get('outTime') || '-').trim() || '-';
+        row.otHours = Math.round(((Math.max(0, Number(fd.get('otH')||0))*60 + Math.max(0, Number(fd.get('otM')||0)))/60)*100)/100;
+        row.otPay = Number(fd.get('otPay') || 0);
+        closeModal();
+        renderApp();
+        await pushAttendance();
+      };
+    }
+
+    function openAddModal() {
+      const activeEmps = state.employees.filter(e => e.status !== 'Inactive');
+      if (activeEmps.length === 0) { alert('ဝန်ထမ်းစာရင်း မရှိသေးပါ။'); return; }
+      openModal('မှတ်တမ်းအသစ် ထည့်ရန်', `
+        <form id="addAttForm" class="space-y-2.5 text-xs">
+          <div><label class="block muted text-slate-600 mb-1">ဝန်ထမ်း</label>
+            <select name="employeeId" class="w-full border border-slate-300 rounded-lg px-2 py-2">
+              ${activeEmps.map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.id)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">ရက်စွဲ</label><input name="date" type="date" value="${esc(viewDate)}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+            <div><label class="block muted text-slate-600 mb-1">အခြေအနေ</label>
+              <select name="status" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                <option value="Present">Present</option>
+                <option value="Half Day">Half Day (နေ့တပိုင်း)</option>
+                <option value="Leave">Leave (တနေ့ခွင့်)</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">အဝင်ချိန်</label><input name="inTime" value="${nowHHMM()}" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+            <div><label class="block muted text-slate-600 mb-1">အထွက်ချိန်</label><input name="outTime" value="-" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block muted text-slate-600 mb-1">OT နာရီ / မိနစ်</label><div class="grid grid-cols-2 gap-1"><input name="otH" type="number" min="0" step="1" value="0" placeholder="hr" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/><input name="otM" type="number" min="0" max="59" step="1" value="0" placeholder="min" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div></div>
+            <div><label class="block muted text-slate-600 mb-1">OT ကြေး (Ks)</label><input name="otPay" type="number" step="100" min="0" value="0" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"/></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-lg border border-slate-300 muted">မလုပ်တော့ပါ</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 text-white font-semibold">သိမ်းမည်</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('addAttForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const dt = fd.get('date') || viewDate;
+        state.attendance.unshift({
+          id: uid('A'),
+          date: dt,
+          month: dt.slice(0, 7),
+          employeeId: fd.get('employeeId'),
+          inTime: (fd.get('inTime') || '-').trim() || '-',
+          outTime: (fd.get('outTime') || '-').trim() || '-',
+          otHours: Math.round(((Math.max(0, Number(fd.get('otH')||0))*60 + Math.max(0, Number(fd.get('otM')||0)))/60)*100)/100,
+          otPay: Number(fd.get('otPay') || 0),
+          status: fd.get('status') || 'Present'
+        });
+        closeModal();
+        renderApp();
+        await pushAttendance();
+      };
+    }
+
+    function renderApp() {
+      const box = document.getElementById('appView');
+      const mo = viewDate.slice(0, 7);
+      const dayRows = state.attendance.filter(a => a.date === viewDate);
+      const presentCount = dayRows.filter(a => a.status === 'Present').length;
+      const leaveCount = dayRows.filter(a => a.status !== 'Present').length;
+      const totalOt = dayRows.reduce((s, a) => s + Number(a.otHours || 0), 0);
+      if (!selectedEmpId && state.employees.length > 0) selectedEmpId = state.employees[0].id;
+      const empMonthRows = state.attendance.filter(a => a.employeeId === selectedEmpId && a.month === mo);
+      const tableRows = viewScope === 'month'
+        ? state.attendance.filter(a => a.month === mo)
+        : viewScope === 'emp'
+          ? empMonthRows
+          : dayRows;
+      const selEmpObj = state.employees.find(e => e.id === selectedEmpId);
+      const selPresent = empMonthRows.reduce((s, a) => s + (a.status === 'Present' ? 1 : (a.status === 'Half Day' ? 0.5 : 0)), 0);
+      const selLeave = empMonthRows.reduce((s, a) => s + ((a.status === 'Leave' || a.status === 'Absent') ? 1 : (a.status === 'Half Day' ? 0.5 : 0)), 0);
+      const selOtHrs = empMonthRows.reduce((s, a) => s + Number(a.otHours || 0), 0);
+      const selOtPay = empMonthRows.reduce((s, a) => s + Number(a.otPay || 0), 0);
+
+      ensureReadyGarments();
+      const attTabsBar = `
+        <div class="sub grid grid-cols-2 gap-1.5 bg-slate-200 p-1 rounded-xl text-xs font-bold">
+          <button type="button" onclick="attAppTab='attendance';renderApp()" class="py-2 rounded-lg transition ${attAppTab!=='ready'?'bg-teal-700 text-white':'muted text-slate-600'}">⏱ ဝင်/ထွက် စာရင်း</button>
+          <button type="button" onclick="attAppTab='ready';renderApp()" class="py-2 rounded-lg transition ${attAppTab==='ready'?'bg-teal-700 text-white':'muted text-slate-600'}">👕 အဆင်သင့် အထည်</button>
+        </div>`;
+
+      if (attAppTab === 'ready') {
+        const rgList = state.readyGarments;
+        const totTop = rgList.reduce((s, r) => s + Number(r.topQty || 0), 0);
+        const totBottom = rgList.reduce((s, r) => s + Number(r.bottomQty || 0), 0);
+        const ordNames = [...new Set((state.orders || []).map(o => o.item).filter(Boolean))];
+        box.innerHTML = attTabsBar + `
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="kpi-green bg-teal-50 border border-teal-200 rounded-xl p-2.5"><p class="text-[10px] text-teal-700 font-semibold">အင်္ကျီ စုစုပေါင်း</p><p class="text-lg font-bold text-teal-700">${totTop}</p></div>
+            <div class="kpi-blue bg-sky-50 border border-sky-200 rounded-xl p-2.5"><p class="text-[10px] text-sky-700 font-semibold">ဘောင်းဘီ/စကတ်</p><p class="text-lg font-bold text-sky-700">${totBottom}</p></div>
+            <div class="card bg-white border border-slate-200 rounded-xl p-2.5"><p class="text-[10px] muted text-slate-500 font-semibold">မှတ်တမ်း</p><p class="text-lg font-bold">${rgList.length}</p></div>
+          </div>
+          <form onsubmit="submitReadyGarment(event)" class="card bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <h3 class="font-bold">👕 အဆင်သင့် အထည် ဖြည့်သွင်းရန်</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">ဝန်ထမ်းနာမည်</label>
+                <select name="employeeId" required class="w-full border border-slate-300 rounded-lg px-2.5 py-2">${state.employees.map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.id)})</option>`).join('')}</select>
+              </div>
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">အော်ဒါနာမည်</label>
+                <input name="orderName" list="rgOrderList" required placeholder="အော်ဒါအမည် ရွေး/ရိုက်ထည့်ပါ" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/>
+                <datalist id="rgOrderList">${ordNames.map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">အရောင်</label><input name="color" placeholder="အနက် / အဖြူ" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">Size</label><input name="size" list="rgSizeList" placeholder="S / M / L / XL" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/><datalist id="rgSizeList"><option value="XS"/><option value="S"/><option value="M"/><option value="L"/><option value="XL"/><option value="XXL"/><option value="Free Size"/></datalist></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">အင်္ကျီ (ထည်)</label><input name="topQty" type="number" min="0" value="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+              <div><label class="block text-[11px] font-semibold muted text-slate-600 mb-1">ဘောင်းဘီ/စကတ် (ထည်)</label><input name="bottomQty" type="number" min="0" value="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-2"/></div>
+            </div>
+            <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 text-white font-bold">သိမ်းမည်</button></div>
+          </form>
+          ${buildReadyGroupedHtml(rgList, true, 'att_rg')}`;
+        return;
+      }
+
+      box.innerHTML = attTabsBar + `
+        <div class="card bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold">ရက်စွဲ:</label>
+            <input type="date" value="${esc(viewDate)}" onchange="viewDate=this.value||todayISO();renderApp()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold"/>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="sub flex items-center bg-slate-100 p-0.5 rounded-lg text-[11px]">
+              <button type="button" onclick="viewScope='day';renderApp()" class="px-2 py-1 rounded-md font-semibold ${viewScope==='day'?'bg-teal-700 text-white':'muted'}">ဒီနေ့</button>
+              <button type="button" onclick="viewScope='month';renderApp()" class="px-2 py-1 rounded-md font-semibold ${viewScope==='month'?'bg-teal-700 text-white':'muted'}">လတစ်ခုလုံး</button>
+              <button type="button" onclick="viewScope='emp';renderApp()" class="px-2 py-1 rounded-md font-semibold ${viewScope==='emp'?'bg-teal-700 text-white':'muted'}">ဝန်ထမ်းတစ်ဦးချင်း</button>
+            </div>
+            <button type="button" onclick="openChangePwModal()" class="px-2 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold whitespace-nowrap">🔑 Password</button>
+            <button type="button" onclick="openAddModal()" class="px-2.5 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold whitespace-nowrap">+ မှတ်တမ်း</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="kpi-green bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-emerald-700 font-semibold">ရောက်ရှိ</p>
+            <p class="text-lg font-bold text-emerald-700">${presentCount} ဦး</p>
+          </div>
+          <div class="kpi-red bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-rose-700 font-semibold">ခွင့်/ပျက်</p>
+            <p class="text-lg font-bold text-rose-700">${leaveCount} ဦး</p>
+          </div>
+          <div class="kpi-blue bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-sky-700 font-semibold">OT စုစုပေါင်း</p>
+            <p class="text-lg font-bold text-sky-700">${totalOt} hr</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${state.employees.filter(e => e.status !== 'Inactive').map(emp => {
+            const row = dayRows.find(a => a.employeeId === emp.id);
+            const badge = !row
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-200 text-slate-700">မမှတ်ရသေး</span>'
+              : row.status === 'Present'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-semibold">ရောက်ရှိ</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-100 text-rose-800 font-semibold">ခွင့်/ပျက်</span>';
+            return `
+              <div class="card bg-white border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold truncate">${esc(emp.name)}</p>
+                    <p class="muted text-[10px] text-slate-500">${esc(emp.id)} · ${esc(emp.role || '')}</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${badge}
+                    <button type="button" onclick="viewByEmp('${emp.id}')" class="px-1.5 py-0.5 rounded-md sub bg-slate-100 text-teal-700 text-[10px] font-bold border border-slate-200">ကြည့်</button>
+                  </div>
+                </div>
+                <div class="sub grid grid-cols-3 gap-1 text-center bg-slate-50 rounded-lg p-1.5 text-[11px]">
+                  <div><span class="block text-[9px] muted text-slate-500">အဝင်</span><b class="text-teal-700">${esc(row ? row.inTime : '-')}</b></div>
+                  <div><span class="block text-[9px] muted text-slate-500">အထွက်</span><b class="text-sky-700">${esc(row ? row.outTime : '-')}</b></div>
+                  <div><span class="block text-[9px] muted text-slate-500">OT</span><b class="text-amber-700">${fmtOt(row ? row.otHours : 0)}</b></div>
+                </div>
+                <div class="grid grid-cols-4 gap-1 text-[11px]">
+                  <button type="button" onclick="quickCheckIn('${emp.id}')" class="py-1.5 rounded-lg bg-teal-700 text-white font-semibold">ဝင်မည်</button>
+                  <button type="button" onclick="quickCheckOut('${emp.id}')" class="py-1.5 rounded-lg bg-sky-700 text-white font-semibold">ထွက်မည်</button>
+                  <button type="button" onclick="openQuickOtModal('${emp.id}')" class="py-1.5 rounded-lg bg-amber-600 text-white font-semibold">OT +</button>
+                  <button type="button" onclick="openQuickLeaveModal('${emp.id}')" class="py-1.5 rounded-lg bg-rose-600 text-white font-semibold">ခွင့်</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        ${viewScope === 'emp' ? `
+        <div class="card bg-teal-50 border border-teal-200 rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-teal-700">ဝန်ထမ်းရွေးချယ်ရန်:</label>
+            <select onchange="viewByEmp(this.value)" class="text-xs border border-teal-300 rounded-lg px-2.5 py-1.5 font-semibold min-w-[180px]">
+              ${state.employees.map(e => `<option value="${esc(e.id)}" ${e.id===selectedEmpId?'selected':''}>${esc(e.name)} (${esc(e.id)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+            <div class="sub bg-white rounded-lg p-2 border border-slate-200"><span class="block text-[9px] muted text-slate-500">ရောက်ရှိ</span><b class="text-emerald-600 text-sm">${selPresent} ရက်</b></div>
+            <div class="sub bg-white rounded-lg p-2 border border-slate-200"><span class="block text-[9px] muted text-slate-500">ခွင့်/ပျက်</span><b class="text-rose-600 text-sm">${selLeave} ရက်</b></div>
+            <div class="sub bg-white rounded-lg p-2 border border-slate-200"><span class="block text-[9px] muted text-slate-500">OT နာရီ</span><b class="text-sky-700 text-sm">${fmtOt(selOtHrs)}</b></div>
+            <div class="sub bg-white rounded-lg p-2 border border-slate-200"><span class="block text-[9px] muted text-slate-500">OT ကြေး</span><b class="text-amber-700 text-sm">${selOtPay.toLocaleString()}</b></div>
+          </div>
+          <p class="text-[10px] text-teal-700 font-medium">${selEmpObj ? esc(selEmpObj.name) : ''} — ${esc(mo)} လ မှတ်တမ်းအသေးစိတ်</p>
+        </div>` : ''}
+
+        <div class="card bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="sub px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h4 class="text-xs font-bold">ဝင်/ထွက် မှတ်တမ်း (${tableRows.length})</h4>
+            <span class="text-[10px] text-teal-700 font-semibold">Admin နှင့် Real-time</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="px-2.5 py-2">ရက်စွဲ</th>
+                  <th class="px-2.5 py-2">ဝန်ထမ်း</th>
+                  <th class="px-2.5 py-2">ဝင်</th>
+                  <th class="px-2.5 py-2">ထွက်</th>
+                  <th class="px-2.5 py-2">OT</th>
+                  <th class="px-2.5 py-2">အခြေအနေ</th>
+                  <th class="px-2.5 py-2 text-right">ပြင်/ဖျက်</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${tableRows.length === 0 ? '<tr><td colspan="7" class="px-3 py-4 text-center muted text-slate-400">မှတ်တမ်းမရှိသေးပါ</td></tr>' : tableRows.map(a => {
+                  const emp = state.employees.find(e => e.id === a.employeeId);
+                  return `<tr>
+                    <td class="px-2.5 py-2 whitespace-nowrap">${esc(a.date)}</td>
+                    <td class="px-2.5 py-2 font-semibold whitespace-nowrap">${esc(emp ? emp.name : a.employeeId)}</td>
+                    <td class="px-2.5 py-2">${esc(a.inTime)}</td>
+                    <td class="px-2.5 py-2">${esc(a.outTime)}</td>
+                    <td class="px-2.5 py-2 whitespace-nowrap">${fmtOt(a.otHours)}</td>
+                    <td class="px-2.5 py-2">${esc(a.status)}</td>
+                    <td class="px-2.5 py-2 text-right whitespace-nowrap space-x-1.5">
+                      <button type="button" onclick="openEditAtt('${a.id}')" class="text-teal-700 font-semibold">ပြင်</button>
+                      <button type="button" onclick="deleteAtt('${a.id}')" class="text-rose-600 font-semibold">ဖျက်</button>
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+
+    // === #5 QR Code Scan Check-In / Check-Out (Camera BarcodeDetector + Manual fallback) ===
+    let qrStream = null;
+    let qrTimer = null;
+    function stopQrScanner() {
+      if (qrTimer) { clearInterval(qrTimer); qrTimer = null; }
+      if (qrStream) {
+        try { qrStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        qrStream = null;
+      }
+      const m = document.getElementById('qrScanModal');
+      if (m) m.remove();
+    }
+    function handleScannedQrText(raw) {
+      const txt = String(raw || '').trim();
+      const id = txt.replace(/^MOODA:EMP:/i, '').trim();
+      const emp = (state.employees || []).find(x => String(x.id).toLowerCase() === id.toLowerCase());
+      if (!emp) {
+        alert('ဝန်ထမ်း ID မတွေ့ပါ: ' + txt);
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      const nowTime = new Date().toTimeString().slice(0, 5);
+      const month = today.slice(0, 7);
+      const existing = (state.attendance || []).find(a => a.employeeId === emp.id && a.date === today && a.status === 'Present');
+      if (!existing) {
+        state.attendance.unshift({
+          id: 'ATT-' + Date.now(),
+          date: today,
+          month,
+          employeeId: emp.id,
+          inTime: nowTime,
+          outTime: '',
+          otHours: 0,
+          otPay: 0,
+          status: 'Present',
+          note: 'QR Scan'
+        });
+        pushAttendance();
+        alert(`✅ ${emp.name} — အလုပ်ဝင် (${nowTime}) မှတ်ပြီးပါပြီ`);
+      } else {
+        existing.outTime = nowTime;
+        pushAttendance();
+        alert(`🏁 ${emp.name} — အလုပ်ထွက် (${nowTime}) မှတ်ပြီးပါပြီ`);
+      }
+      stopQrScanner();
+      if (typeof renderApp === 'function') renderApp();
+    }
+    function openQrScanModal() {
+      stopQrScanner();
+      const wrap = document.createElement('div');
+      wrap.id = 'qrScanModal';
+      wrap.className = 'fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-4';
+      wrap.innerHTML = `
+        <div class="bg-white text-slate-900 rounded-2xl w-full max-w-sm p-4 space-y-3 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">📷 QR စကန် အလုပ်ဝင်/ထွက်</h3>
+            <button type="button" onclick="stopQrScanner()" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">✕</button>
+          </div>
+          <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-square max-h-60 flex items-center justify-center">
+            <video id="qrVideoEl" class="w-full h-full object-cover" playsinline muted></video>
+            <div id="qrCamMsg" class="absolute inset-0 flex items-center justify-center text-white text-xs p-4 text-center">ကင်မရာ ဖွင့်နေပါသည်...</div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-[11px] text-slate-500">ကင်မရာ မရပါက QR/ID ကို ရိုက်ထည့်ပါ (ဥပမာ <code>E001</code>)</p>
+            <div class="flex gap-2">
+              <input id="qrManualInput" placeholder="ဥပမာ- E001" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              <button type="button" onclick="handleScannedQrText(document.getElementById('qrManualInput').value)" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">မှတ်မည်</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(wrap);
+      const vid = document.getElementById('qrVideoEl');
+      const msg = document.getElementById('qrCamMsg');
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(stream => {
+          qrStream = stream;
+          vid.srcObject = stream;
+          vid.play().catch(() => {});
+          if (msg) msg.style.display = 'none';
+          const scanCanvas = document.createElement('canvas');
+          const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
+          const hasNativeDet = 'BarcodeDetector' in window;
+          const nativeDet = hasNativeDet ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+          qrTimer = setInterval(async () => {
+            try {
+              if (nativeDet) {
+                const codes = await nativeDet.detect(vid);
+                if (codes && codes.length && codes[0].rawValue) {
+                  handleScannedQrText(codes[0].rawValue);
+                  return;
+                }
+              }
+              if (typeof jsQR === 'function' && vid.readyState >= 2 && vid.videoWidth > 0) {
+                scanCanvas.width = vid.videoWidth;
+                scanCanvas.height = vid.videoHeight;
+                scanCtx.drawImage(vid, 0, 0, scanCanvas.width, scanCanvas.height);
+                const imgData = scanCtx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+                const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+                if (code && code.data) {
+                  handleScannedQrText(code.data);
+                  return;
+                }
+              } else if (!hasNativeDet && typeof jsQR !== 'function' && msg) {
+                msg.style.display = 'flex';
+                msg.textContent = 'QR decoder မဖွင့်နိုင်ပါ (offline?) — အောက်မှာ ID ရိုက်ထည့်သုံးပါ';
+              }
+            } catch (e) {}
+          }, 350);
+        }).catch(() => {
+          if (msg) msg.textContent = 'ကင်မရာ ခွင့်ပြုချက် မရပါ — အောက်မှာ ID ရိုက်ထည့်သုံးပါ';
+        });
+      } else if (msg) {
+        msg.textContent = 'ကင်မရာ မရနိုင်ပါ — အောက်မှာ ID ရိုက်ထည့်သုံးပါ';
+      }
+    }
+    // Floating QR button removed (top header QR button remains active)
+
+    // === Capacitor Native Back Button Exit ===
+    function tryExitAndroidApp() {
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+          return true;
+        }
+        if (window.Android && typeof window.Android.exitApp === 'function') {
+          window.Android.exitApp();
+          return true;
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === 'function') {
+          window.AndroidBridge.exitApp();
+          return true;
+        }
+        if (navigator.app && typeof navigator.app.exitApp === 'function') {
+          navigator.app.exitApp();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    (function setupNativeBackExit() {
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.addListener === 'function') {
+          capApp.addListener('backButton', function () {
+            capApp.exitApp();
+          });
+        }
+      } catch (e) {}
+      document.addEventListener('backbutton', function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        tryExitAndroidApp();
+      }, false);
+    })();
+
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script id="glassy-v42-motion">
+    (function () {
+      function staggerCards(root) {
+        if (!root) return;
+        var cards = root.querySelectorAll(':scope > div, :scope > section, :scope .grid > div');
+        var i = 0;
+        cards.forEach(function (el) {
+          if (i >= 18) return;
+          if (!el.classList.contains('gv-card-anim')) {
+            el.style.animationDelay = (i * 35) + 'ms';
+            el.classList.add('gv-card-anim');
+            i++;
+          }
+        });
+      }
+
+      function triggerTabMotion(container) {
+        if (!container) return;
+        container.classList.remove('gv-tab-enter');
+        void container.offsetWidth;
+        container.classList.add('gv-tab-enter');
+        staggerCards(container);
+      }
+
+      function initGlassyMotion() {
+        var adminContent = document.getElementById('adminContent');
+        var empContent = document.getElementById('empContent');
+
+        document.querySelectorAll('.admin-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setTimeout(function () {
+              triggerTabMotion(adminContent);
+              try {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              } catch (e) {}
+            }, 10);
+          });
+        });
+
+        document.querySelectorAll('.emp-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setTimeout(function () {
+              triggerTabMotion(empContent);
+            }, 10);
+          });
+        });
+
+        if (adminContent) {
+          staggerCards(adminContent);
+          var lastChildCount = adminContent.children.length;
+          var obs = new MutationObserver(function () {
+            if (adminContent.children.length !== lastChildCount) {
+              lastChildCount = adminContent.children.length;
+              staggerCards(adminContent);
+            }
+          });
+          obs.observe(adminContent, { childList: true });
+        }
+        if (empContent) {
+          staggerCards(empContent);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGlassyMotion);
+      } else {
+        initGlassyMotion();
+      }
+    })();
+  </script>
+</body>
+</html>
